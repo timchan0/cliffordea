@@ -92,7 +92,9 @@ class DoubleCheck:
             _STIM_FILES_DIR / 'full_circuits' / circuit_name)
         """The full double-check circuit."""
         self._STABILIZER_GENERATOR_INDICES = find_stabilizer_generators(
-                    circuit=self.CIRCUIT)
+            circuit=self.CIRCUIT,
+            data_qubit_count=len(self.DATA_INDICES),
+        )
         """Indices of the stabilizer generators."""
         self.STABILIZER_GENERATORS = {basis: tuple(stim.PauliString(
             basis if index in indices else '_' for index in range(self.CIRCUIT.num_qubits) # type: ignore
@@ -102,7 +104,7 @@ class DoubleCheck:
             basis if index in indices else '_' for index in self.DATA_INDICES # type: ignore
         ) for indices in self._STABILIZER_GENERATOR_INDICES
         ) for basis in ('X', 'Z')}
-        """Generators restricted to the 7 data qubits
+        """Generators restricted to the data qubits
         in the order given by `DATA_INDICES`.
         """
         (self.LOGICAL_X, self.LOGICAL_Z) = tuple(

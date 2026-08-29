@@ -256,6 +256,7 @@ def test_s_reference_generates_exact_existing_t_and_s_circuits() -> None:
     (
         "d3a6_inject_cultivate.stim",
         "d3a6f2_inject_cultivate.stim",
+        "d5a19.stim",
     ),
 )
 def test_noiseless_t_variant_detectors_are_deterministic(
