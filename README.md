@@ -19,17 +19,22 @@ Choose the guide that matches the analysis to perform:
 
 ## Installation
 
-Python 3.10 or later is required. The Conda environment is the recommended way
-to install the compiled and simulation dependencies:
+Python 3.10 or later is required.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+(e.g. `brew install uv`), then run from the repository root:
 
 ```bash
-conda env create -f environment.yml
-conda activate cliffordea
-python -m pip install -e . --no-build-isolation --no-deps
+uv sync
 ```
 
-The final command installs the local checkout in editable mode while using the
-dependencies already installed into the environment.
+This creates a virtual environment in `.venv` containing
+the Python version pinned in `.python-version`,
+the exact dependency versions locked in `uv.lock`,
+the development tools (e.g. `pytest`),
+and this package in editable mode.
+Run commands in the environment with `uv run`, e.g. `uv run python -m pytest -q`,
+or activate it with `source .venv/bin/activate`.
+In VS Code, select `.venv/bin/python` as the interpreter.
 
 Alternatively, install the package and its declared dependencies with pip:
 
@@ -138,8 +143,11 @@ documents the separate injection-and-cultivation Monte Carlo workflow.
 Run the full test suite from the repository root:
 
 ```bash
-python -m pytest -q
+uv run python -m pytest -q
 ```
+
+Commands elsewhere in this README assume the `.venv` environment is active;
+otherwise prefix them with `uv run`.
 
 Each module guide also gives its focused test command.
 

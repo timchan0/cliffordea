@@ -5,13 +5,10 @@ description = "A Python package to analyze Clifford errors in quantum error corr
 authors = [{name="Tim Chan", email="timwlc@icloud.com"}]
 license = "MIT"
 dependencies = [
-    "ipykernel",
     "ipywidgets",
     "matplotlib",
     "pandas",
-    "pytest",
     "scipy",
-    "snakeviz",
     "statsmodels",
     "ldpc",
     "pymatching",
@@ -20,6 +17,13 @@ dependencies = [
     "symft",
 ]
 requires-python = ">=3.10"
+
+[dependency-groups]
+dev = [
+    "ipykernel",
+    "pytest",
+    "snakeviz",
+]
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
